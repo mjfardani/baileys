@@ -115,4 +115,23 @@ Endpoint: `/device`
 
 ---
 
+
+## 🌐 Akses Publik (Cloudflare Tunnel)
+
+Jika Anda menjalankan aplikasi ini di komputer lokal (localhost) namun ingin bisa diakses dari internet (public), Anda bisa menggunakan **Cloudflare Tunnel** yang sudah disertakan dalam direktori project (`cloudflared.exe`).
+
+### Cara Menjalankan:
+
+1. Buka Terminal atau CMD di folder project ini.
+2. Jalankan perintah berikut:
+   ```powershell
+   .\cloudflared.exe tunnel --url http://localhost:8000
+   ```
+3. Tunggu hingga muncul link dengan akhiran `...trycloudflare.com`.
+4. Salin link tersebut. Itu adalah URL publik aplikasi Anda yang bisa diakses dari mana saja.
+
+> **Catatan:** Jangan lupa menambahkan tanda `.\` di depan nama file jika menjalankannya di PowerShell.
+
+---
+
 **Developed by emjeeefardani**
