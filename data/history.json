@@ -1,0 +1,37 @@
+[
+  {
+    "timestamp": "2025-12-27T02:12:08.185Z",
+    "target": "089503870208",
+    "message": "fffffffffffffffffffffff",
+    "status": "Success",
+    "response": "3EB00E7243C2420A5DE2CA"
+  },
+  {
+    "timestamp": "2025-12-27T02:08:07.294Z",
+    "target": "089503870208",
+    "message": "089503870208",
+    "status": "Success",
+    "response": "3EB010C61F085DEFBFF684"
+  },
+  {
+    "timestamp": "2025-12-27T02:05:10.651Z",
+    "target": "089503870208",
+    "message": "goooo",
+    "status": "Success",
+    "response": "3EB09E251CDCC59F0271F6"
+  },
+  {
+    "timestamp": "2025-12-27T02:01:57.916Z",
+    "target": "089503870208",
+    "message": "dawdawdasd",
+    "status": "Success",
+    "response": "3EB0FA11F7FE70FC873359"
+  },
+  {
+    "timestamp": "2025-12-27T00:17:02.535Z",
+    "target": "089503870208",
+    "message": "dawdqawdawdas",
+    "status": "Failed",
+    "response": "WhatsApp not connected"
+  }
+]

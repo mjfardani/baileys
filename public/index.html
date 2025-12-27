@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard WhatsApp Gateway</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <i data-lucide="message-square-more"></i>
+                </div>
+                <h2>WA-GATEWAY</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-tab="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="send">
+                    <i data-lucide="send"></i>
+                    <span>Kirim Pesan</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="logs">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Log Aktivitas</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="docs">
+                    <i data-lucide="book-open"></i>
+                    <span>Dokumentasi</span>
+                </a>
+                <a href="#" class="nav-item text-danger" id="nav-logout">
+                    <i data-lucide="log-out"></i>
+                    <span>Keluar</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="connection-pill" id="status-pill">
+                    <span class="pulse"></span>
+                    <span id="status-text">Memeriksa...</span>
+                </div>
+                <div class="developer-footer">
+                    <span>Developed by</span>
+                    <a href="https://linktr.ee/emjeeefardani" target="_blank">emjeeefardani</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="page-title">Dashboard</h1>
+                <div class="top-bar-actions">
+                    <button id="theme-toggle" class="theme-toggle" title="Ganti Tema">
+                        <i data-lucide="sun" id="theme-icon"></i>
+                    </button>
+                    <div class="user-profile">
+                        <div class="api-status">
+                            <span class="label">Status API:</span>
+                            <span class="value success">Online</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Dashboard Tab -->
+                <section id="tab-dashboard" class="tab-content active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon purple">
+                                <i data-lucide="zap"></i>
+                            </div>
+                            <div class="stat-info">
+                                <p class="stat-label">Koneksi</p>
+                                <h3 id="conn-status">Inisialisasi</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <i data-lucide="message-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <p class="stat-label">Total Terkirim</p>
+                                <h3 id="total-sent">0</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qr-section glass">
+                        <div class="qr-content">
+                            <h2>Koneksi WhatsApp</h2>
+                            <p>Hubungkan WhatsApp Anda dengan memindai kode QR di bawah ini.</p>
+                            <div id="qr-display" class="qr-box">
+                                <div class="loader-container">
+                                    <div class="loader"></div>
+                                </div>
+                            </div>
+                            <div id="connection-info" class="hidden">
+                                <div class="success-icon">
+                                    <i data-lucide="check-circle-2"></i>
+                                </div>
+                                <p>WhatsApp terhubung dan siap digunakan!</p>
+                            </div>
+                            
+                            <div class="session-actions" style="margin-top: 1.5rem; display: flex; justify-content: center;">
+                                <button id="btn-delete-session" class="btn-danger btn-sm">
+                                    <i data-lucide="trash-2"></i>
+                                    <span>Hapus Sesi & Reset</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Send Message Tab -->
+                <section id="tab-send" class="tab-content">
+                    <div class="form-container glass">
+                        <h2>Kirim Pesan Cepat</h2>
+                        <form id="send-form">
+                            <div class="form-group">
+                                <label for="target">Nomor Tujuan</label>
+                                <input type="text" id="target" placeholder="contoh: 628123456789, 08987654321" required>
+                                <small>Pisahkan nomor dengan koma untuk pengiriman massal.</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Pesan</label>
+                                <textarea id="message" rows="4" placeholder="Ketik pesan Anda di sini..." required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="media-url">URL Media (Opsional)</label>
+                                    <input type="url" id="media-url" placeholder="https://example.com/gambar.jpg">
+                                </div>
+                                <div class="form-group">
+                                    <label for="media-type">Tipe Media</label>
+                                    <select id="media-type">
+                                        <option value="text">Hanya Teks</option>
+                                        <option value="image">Gambar</option>
+                                        <option value="video">Video</option>
+                                        <option value="audio">Audio</option>
+                                        <option value="document">Dokumen</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-primary" id="btn-send">
+                                <i data-lucide="send"></i>
+                                <span>Kirim Sekarang</span>
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Logs Tab -->
+                <section id="tab-logs" class="tab-content">
+                    <div class="table-container glass">
+                        <div class="table-header">
+                            <h2>Log Aktivitas</h2>
+                            <button class="btn-secondary btn-sm" id="clear-logs">Hapus Log</button>
+                        </div>
+                        <table id="logs-table">
+                            <thead>
+                                <tr>
+                                    <th>Waktu</th>
+                                    <th>Tujuan</th>
+                                    <th>Pesan</th>
+                                    <th>Status</th>
+                                    <th>Respons</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logs-body">
+                                <tr>
+                                    <td colspan="4" class="text-center">Tidak ada log tersedia</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Documentation Tab -->
+                <section id="tab-docs" class="tab-content">
+                    <div class="docs-container glass">
+                        <div class="docs-header">
+                            <h2>Dokumentasi API</h2>
+                            <p>Gateway ini menyediakan API REST yang kompatibel dengan gaya Fonnte untuk mengirim pesan WhatsApp.</p>
+                        </div>
+
+                        <div class="docs-section">
+                            <h3>Autentikasi</h3>
+                            <p>Semua permintaan ke endpoint <code>/send</code> memerlukan Token API untuk autentikasi. Anda dapat memberikan token dengan dua cara:</p>
+                            <ul>
+                                <li><strong>Header:</strong> <code>Authorization: TOKEN_ANDA</code></li>
+                                <li><strong>Body:</strong> <code>token: "TOKEN_ANDA"</code></li>
+                            </ul>
+                        </div>
+
+                        <div class="docs-section">
+                            <h3>Endpoint: Kirim Pesan</h3>
+                            <div class="endpoint-card">
+                                <span class="method post">POST</span>
+                                <code class="path">/send</code>
+                            </div>
+                            
+                            <h4>Parameter (JSON Body)</h4>
+                            <div class="table-responsive">
+                                <table class="docs-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Kunci</th>
+                                            <th>Tipe</th>
+                                            <th>Deskripsi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>target</code></td>
+                                            <td>string</td>
+                                            <td>Nomor WhatsApp (misal: 628123...). Untuk massal, pisahkan dengan koma.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>message</code></td>
+                                            <td>string</td>
+                                            <td>Konten pesan yang akan dikirim.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>type</code></td>
+                                            <td>string</td>
+                                            <td>Tipe pesan: <code>text</code>, <code>image</code>, <code>video</code>, <code>audio</code>, <code>document</code>.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>url</code></td>
+                                            <td>string</td>
+                                            <td>(Opsional) URL media jika tipe bukan teks.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>delay</code></td>
+                                            <td>number</td>
+                                            <td>(Opsional) Jeda antar pesan dalam milidetik (default: 1000).</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <h4>Fitur Variabel (Fonnte Style)</h4>
+                            <p>Anda dapat mengirim pesan personal dengan variabel menggunakan format <code>nomor|nama|var1|var2</code> pada target.</p>
+                            <pre class="code-block"><code>Pesan: "Halo {name}, tagihan anda {var1}"
+Target: "628123|Budi|Rp 50.000"</code></pre>
+
+                            <h4>Contoh Permintaan (PHP cURL)</h4>
+                            <pre class="code-block"><code>&lt;?php
+$curl = curl_init();
+curl_setopt_array($curl, array(
+  CURLOPT_URL => 'http://localhost:8000/send',
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_CUSTOMREQUEST => 'POST',
+  CURLOPT_POSTFIELDS => array(
+    'target' => '08123456789|Fardani|User',
+    'message' => 'Halo {name}, ini adalah pesan variabel sebagai {var1}',
+    'url' => 'https://example.com/image.jpg', // Opsional
+    'type' => 'text',
+    'delay' => '1000',
+  ),
+  CURLOPT_HTTPHEADER => array(
+    'Authorization: Bearer TOKEN_ANDA'
+  ),
+));
+
+$response = curl_exec($curl);
+curl_close($curl);
+echo $response;
+?&gt;</code></pre>
+                        </div>
+
+                        <div class="docs-section">
+                            <h3>Endpoint: Status Perangkat</h3>
+                            <div class="endpoint-card">
+                                <span class="method get">GET</span>
+                                <code class="path">/device</code>
+                            </div>
+                            <p>Periksa status koneksi WhatsApp saat ini dan ambil kode QR jika diperlukan.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

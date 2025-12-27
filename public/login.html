@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - WA Gateway</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: var(--bg-dark);
+            overflow: hidden;
+        }
+        
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .login-header .logo-icon {
+            margin: 0 auto 1rem auto;
+            width: 60px;
+            height: 60px;
+        }
+
+        .login-header .logo-icon i {
+            width: 32px;
+            height: 32px;
+        }
+
+        .login-footer {
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body class="dark-theme">
+    <div class="login-card glass">
+        <div class="login-header">
+            <div class="logo-icon">
+                <i data-lucide="shield-check" color="white"></i>
+            </div>
+            <h2>Admin Login</h2>
+            <p style="color: var(--text-muted);">Masuk untuk mengelola WhatsApp Gateway</p>
+        </div>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Masukkan username admin" required autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Masukkan password" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+                <span>Masuk Dashboard</span>
+                <i data-lucide="log-in" style="width: 18px;"></i>
+            </button>
+        </form>
+
+        <div class="login-footer">
+            &copy; 2024 WA Gateway by emjeeefardani
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script>
+        lucide.createIcons();
+
+        // Check if already logged in
+        if (localStorage.getItem('wa_token')) {
+            window.location.href = 'index.html';
+        }
+
+        const loginForm = document.getElementById('login-form');
+        const btnSubmit = loginForm.querySelector('button');
+        const toast = document.getElementById('toast');
+
+        function showToast(msg, type) {
+            toast.textContent = msg;
+            toast.className = `toast ${type}`;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            const originalText = btnSubmit.innerHTML;
+            btnSubmit.innerHTML = '<span class="loader" style="width: 20px; height: 20px; border-width: 2px;"></span> Verifikasi...';
+            btnSubmit.disabled = true;
+
+            try {
+                const res = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const data = await res.json();
+
+                if (data.status) {
+                    localStorage.setItem('wa_token', data.token);
+                    showToast('Login berhasil! Mengalihkan...', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1000);
+                } else {
+                    showToast(data.message || 'Login gagal', 'error');
+                    btnSubmit.disabled = false;
+                    btnSubmit.innerHTML = originalText;
+                    lucide.createIcons();
+                }
+            } catch (err) {
+                showToast('Terjadi kesalahan koneksi', 'error');
+                btnSubmit.disabled = false;
+                btnSubmit.innerHTML = originalText;
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>
